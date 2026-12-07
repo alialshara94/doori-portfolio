@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوري — طلبك يرنّ عليك لما يجهز</title>
+<meta name="description" content="دوري: رقم تذكرة على هاتف الزبون، ورنّة لما يصير الطلب جاهز. بدون تطبيق وبدون أجهزة نداء.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --aqua-50:#F0FAFA;--aqua-100:#DEF4F3;--aqua-200:#BDE9E8;--aqua-500:#48C1BE;--aqua-700:#318381;--aqua-800:#256463;
+  --navy:#102A43;--navy-300:#4E5C66;--navy-900:#0A1A2A;
+  --coral:#FF5A3C;--coral-50:#FFF2EF;
+  --muted:#36434D;--line:#DCE2E5;
+  --head:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;
+  --body:"IBM Plex Sans Arabic",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--navy);background:#fff;line-height:1.8;font-size:17px;font-weight:500;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.2;font-weight:700}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--aqua-100)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.nav img{height:34px}
+.nav ul{display:flex;gap:22px;list-style:none;padding:0;margin-inline-start:auto;font-size:16px;font-weight:600;color:var(--navy)}
+.nav ul a{text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}.nav ul a:hover{border-color:var(--aqua-500)}.nav ul a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:16px;text-decoration:none;border-radius:14px;padding:12px 22px;transition:transform .15s,background .15s}
+.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--navy-900);transform:translateY(-1px)}
+.btn-line{border:2px solid var(--aqua-200);color:var(--navy)}.btn-line:hover{border-color:var(--aqua-500)}
+.nav .btn{padding:9px 16px;font-size:15px}
+
+/* hero */
+.hero{background:var(--aqua-50);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--aqua-800);background:var(--aqua-100);padding:4px 12px;border-radius:99px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--aqua-700)}
+.hero p.lead{font-size:20px;font-weight:500;color:var(--navy);max-width:30em;margin:20px 0 32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:var(--muted);font-size:15px;font-weight:600}
+
+/* phone mock */
+.phone{justify-self:center;width:280px;background:var(--navy);border-radius:40px;padding:12px;box-shadow:0 30px 60px -20px rgba(16,42,67,.35);transform:rotate(-3deg)}
+.screen{background:#fff;border-radius:30px;padding:26px 18px 22px;text-align:center}
+.screen .venue{font-size:14px;font-weight:600;color:var(--muted)}
+.ticket{margin:16px 0;border:2px dashed var(--aqua-200);border-radius:18px;padding:18px 10px;position:relative;background:var(--aqua-50)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;background:#fff;border:2px dashed var(--aqua-200);border-radius:50%;transform:translateY(-50%)}
+.ticket::before{right:-11px;border-left-color:transparent;border-bottom-color:transparent}
+.ticket::after{left:-11px;border-right-color:transparent;border-top-color:transparent}
+.ticket .lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.ticket .num{font-family:var(--head);font-size:64px;font-weight:800;line-height:1.1}
+.state{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--head);font-weight:700;padding:12px;border-radius:14px;background:var(--aqua-100);color:var(--aqua-800);transition:background .3s,color .3s}
+.state i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.phone.ready .state{background:var(--coral);color:var(--navy)}
+.phone.ready .ticket{border-color:var(--coral);background:var(--coral-50)}
+.phone.ready{animation:buzz .5s 2}
+@keyframes buzz{0%,100%{transform:rotate(-3deg)}25%{transform:rotate(-5deg)}75%{transform:rotate(-1deg)}}
+.screen .hint{font-size:13px;font-weight:600;color:var(--muted);margin-top:12px}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{max-width:620px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px)}
+.sec-head p{color:var(--muted);margin-top:10px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border:2px solid var(--aqua-100);border-radius:20px;padding:28px;background:#fff;transition:border-color .2s,transform .2s;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;margin-bottom:16px}
+.step:last-child::before{background:var(--coral);color:var(--navy)}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:16.5px}
+
+/* split */
+.split{background:var(--navy);color:#fff}
+.split .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.split .sec-head p{color:#BDE9E8}
+.side{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:32px}
+.side h3{font-size:24px;margin-bottom:4px}
+.side .who{color:var(--aqua-500);font-size:14px;font-weight:600}
+.side ul{list-style:none;padding:0;margin-top:18px}
+.side li{padding:12px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:12px}
+.side li svg{flex:none;margin-top:5px;color:var(--aqua-500)}
+.side li b{display:block;font-weight:600}
+.side li span{color:#D4D9DD;font-size:15.5px}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.feat{background:#fff;padding:28px}
+.feat svg{color:var(--aqua-700);margin-bottom:14px}
+.feat h3{font-size:19px;margin-bottom:6px}
+.feat p{font-size:16px;color:var(--muted)}
+
+/* counter demo */
+.counter{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.board{background:var(--aqua-50);border:2px solid var(--aqua-100);border-radius:22px;padding:20px}
+.board .row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 12px rgba(16,42,67,.05)}
+.board .row:last-child{margin-bottom:0}
+.board .n{font-family:var(--head);font-weight:800;font-size:22px;width:52px}
+.board .t{flex:1;font-size:15px;font-weight:600;color:var(--muted)}
+.board .b{font-family:var(--head);font-weight:700;font-size:14px;border-radius:10px;padding:6px 14px;border:0;background:var(--navy);color:#fff}
+.board .row.done .b{background:var(--coral);color:var(--navy)}
+.board .row.done .t{color:var(--navy)}
+
+/* faq */
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-family:var(--head);font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--aqua-700);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:8px}
+
+/* cta */
+.cta{background:var(--aqua-500);border-radius:28px;padding:56px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta h2{font-size:clamp(26px,3vw,36px)}
+.cta p{color:var(--navy);font-weight:600;margin-top:6px}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-weight:600;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:26px}
+
+@media (max-width:860px){
+  .nav ul{display:none}.nav .btn{margin-inline-start:auto}
+  .hero .wrap,.counter,.split .grid{grid-template-columns:1fr}
+  .hero .wrap{padding-top:40px;padding-bottom:64px;gap:44px}
+  .steps,.feats{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .cta{padding:32px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.step:hover{border-color:var(--aqua-500);transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--aqua-500);outline-offset:3px}
+
+.price{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.plan{border:2px solid var(--navy);border-radius:24px;padding:32px;background:#fff}
+.plan .amt{font-family:var(--head);font-size:clamp(36px,4.5vw,52px);font-weight:800;line-height:1.1;margin:10px 0 2px}
+.plan .amt small{font-size:18px;font-weight:600;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px}
+.plan li{padding:9px 0;border-top:1px solid var(--line);font-weight:600}
+.plan .trial{display:inline-block;background:var(--aqua-100);color:var(--aqua-800);font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px}
+.calc{background:var(--aqua-50);border:2px solid var(--aqua-100);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.calc h3{font-size:22px}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:44px;height:44px;border-radius:12px;border:2px solid var(--navy);background:#fff;font-size:22px;font-weight:700;cursor:pointer;color:var(--navy)}
+.stepper output{font-family:var(--head);font-size:28px;font-weight:800;min-width:40px;text-align:center}
+.toggle{display:flex;background:#fff;border:2px solid var(--aqua-200);border-radius:12px;padding:4px;width:fit-content}
+.toggle button{border:0;background:none;font:700 15px var(--head);padding:8px 16px;border-radius:9px;cursor:pointer;color:var(--navy)}
+.toggle button[aria-pressed=true]{background:var(--navy);color:#fff}
+.total{font-family:var(--head);font-size:32px;font-weight:800}
+.total small{display:block;font:600 14px var(--body);color:var(--muted)}
+.note{font-size:14px;color:var(--muted);font-weight:600}
+@media (max-width:860px){.price{grid-template-columns:1fr}.plan,.calc{padding:24px}}
+@media (max-width:480px){.wrap{padding:0 18px}.hero h1{font-size:34px}.hero p.lead{font-size:18px}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.phone{width:250px}.ticket .num{font-size:54px}.cta{padding:26px;text-align:center;justify-content:center}.cta .btn{width:100%;justify-content:center}.side{padding:22px}.feat{padding:22px}.board .n{width:40px}.nav img{height:30px}footer .wrap{justify-content:center;text-align:center}summary{font-size:17px;gap:12px}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a href="#"><img src="doori-horizontal-color.svg" alt="دوري"></a>
+  <ul>
+    <li><a href="#how">كيف يشتغل</a></li>
+    <li><a href="#venues">للمحلات</a></li>
+    <li><a href="#pricing">الأسعار</a></li>
+    <li><a href="#faq">أسئلة</a></li>
+  </ul>
+  <a class="btn btn-dark" href="/request-access">اطلب الوصول</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">تجربة مفتوحة لعدد محدود من المحلات</span>
+    <h1>الزبون يقعد براحته.<br><span>دوري</span> يناديه لما يجهز طلبه.</h1>
+    <p class="lead">يمسح الزبون رمز QR، يطلع له رقم تذكرة على هاتفه، ولما يضغط الموظف «جاهز» يرنّ الهاتف. بلا تطبيق، بلا أجهزة نداء، وبلا صياح على الكاونتر.</p>
+    <div class="ctas">
+      <a class="btn btn-dark" href="/request-access">اطلب الوصول لمحلك</a>
+      <a class="btn btn-line" href="#how">شوف كيف يشتغل</a>
+    </div>
+    <small>يشتغل من متصفح الهاتف مباشرة، على آيفون وأندرويد.</small>
+  </div>
+
+  <div class="phone" id="phone" aria-label="مثال لشاشة الزبون">
+    <div class="screen">
+      <div class="venue">مقهى الزاوية · فرع الكرادة</div>
+      <div class="ticket"><div class="lbl">رقم طلبك</div><div class="num">47</div></div>
+      <div class="state"><i></i><span id="stateText">قيد التحضير</span></div>
+      <div class="hint" id="hint">خلي الصفحة مفتوحة، راح نرنّ عليك</div>
+    </div>
+  </div>
+</div></header>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head">
+    <h2>ثلاث خطوات، والزبون ما يحتاج يسأل «طلبي صار؟»</h2>
+    <p>كل شي يصير من الهاتف اللي بيد الزبون، ومن شاشة واحدة عند الموظف.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><h3>يمسح الرمز</h3><p>رمز QR على الكاونتر أو على الطاولة. يفتح صفحة الطلب بالمتصفح، بدون تنزيل أي شي.</p></div>
+    <div class="step"><h3>ياخذ رقم تذكرة</h3><p>رقم واضح على الشاشة يطابق الرقم عند الموظف. الزبون يرجع لمكانه وينتظر بهدوء.</p></div>
+    <div class="step"><h3>يرنّ الهاتف</h3><p>الموظف يضغط «جاهز»، فيرنّ هاتف الزبون ويهتز وتتغيّر الشاشة. يجي ياخذ طلبه.</p></div>
+  </div>
+</div></section>
+
+<section class="split" id="venues"><div class="wrap">
+  <div class="sec-head"><h2>طرفين، تجربة وحدة</h2><p>صمّمنا دوري بحيث كل طرف يشوف بس اللي يحتاجه.</p></div>
+  <div class="grid">
+    <div class="side">
+      <div class="who">للزبون</div><h3>انتظار بدون قلق</h3>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>رقم تذكرة على الشاشة</b><span>ما يضيع مثل الورقة، وما يحتاج حساب.</span></div></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>رنّة وإشعار</b><span>صوت واهتزاز بالصفحة، وإشعار حتى لو قفل الشاشة.</span></div></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>حالة الطلب لحظة بلحظة</b><span>قيد التحضير، ثم جاهز. بدون تحديث يدوي.</span></div></li>
+      </ul>
+    </div>
+    <div class="side">
+      <div class="who">للمحل</div><h3>كاونتر أهدأ وأرقام أوضح</h3>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>شاشة موظف بضغطة وحدة</b><span>قائمة الطلبات المفتوحة، وزر «جاهز» لكل رقم.</span></div></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>إحصاءات يومية</b><span>عدد الطلبات، متوسط وقت التحضير، وكم زبون استلم الرنّة.</span></div></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>حساب واحد لأكثر من فرع</b><span>كل فرع برمزه وموظفيه، وتتابعهم كلهم من مكان واحد.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap counter">
+  <div>
+    <div class="sec-head" style="margin-bottom:24px">
+      <h2>هكذا يشوفها الموظف</h2>
+      <p>اضغط «جاهز» على أي طلب. هذي نفس الحركة اللي ترنّ هاتف الزبون بالمحل.</p>
+    </div>
+    <p style="color:var(--muted);font-size:15px">اللون المرجاني نستخدمه لشي واحد بس: الطلب الجاهز. حتى الموظف والزبون يميّزونه من بعيد.</p>
+  </div>
+  <div class="board" id="board">
+    <div class="row"><span class="n">45</span><span class="t">قبل 6 دقائق</span><button class="b">جاهز</button></div>
+    <div class="row"><span class="n">46</span><span class="t">قبل 4 دقائق</span><button class="b">جاهز</button></div>
+    <div class="row"><span class="n">47</span><span class="t">قبل دقيقتين</span><button class="b">جاهز</button></div>
+  </div>
+</div></section>
+
+<section style="background:var(--aqua-50)"><div class="wrap">
+  <div class="sec-head"><h2>التفاصيل الصغيرة</h2></div>
+  <div class="feats">
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 17v4h-3"/></svg><h3>رمز QR لكل فرع</h3><p>تطبعه وتحطّه على الكاونتر. ما يحتاج أي جهاز إضافي.</p></div>
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg><h3>إشعار حتى مع قفل الشاشة</h3><p>إذا سمح الزبون بالإشعارات، يوصله التنبيه حتى لو طلع من الصفحة.</p></div>
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h3>روابط ما تنخمّن</h3><p>كل طلب له رابط عشوائي، فما أحد يقدر يشوف طلب غيره.</p></div>
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>أرقام تعتمد عليها</h3><p>كل ضغطة ورنّة تنحسب، فتعرف أوقات الذروة ووين يتأخر التحضير.</p></div>
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>صفحة خفيفة</h3><p>أقل من 100 كيلوبايت. تفتح بسرعة حتى على إنترنت ضعيف.</p></div>
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M21 20c0-2-1-4-3-4.5"/></svg><h3>دخول بالموافقة</h3><p>تطلب الوصول، نراجع الطلب، ونفعّل حساب محلك وفروعه.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="sec-head"><h2>سعر واحد واضح</h2><p>بدون عقود طويلة وبدون رسوم مخفية. تجرّب 14 يوم مجاناً، وبعدها تقرر.</p></div>
+  <div class="price">
+    <div class="plan">
+      <span class="trial">14 يوم تجربة مجانية</span>
+      <div class="amt">24,750 <small>د.ع / شهرياً</small></div>
+      <div class="note">للمحل، ويشمل الفرع الأول</div>
+      <ul>
+        <li>كل فرع إضافي: 14,750 د.ع شهرياً</li>
+        <li>الاشتراك السنوي: تدفع 10 أشهر وتاخذ 12</li>
+        <li>طلبات غير محدودة، وشاشة موظف وإحصاءات لكل فرع</li>
+        <li>الدفع نقداً أو بالتحويل</li>
+      </ul>
+      <a class="btn btn-dark" href="/request-access">ابدأ التجربة المجانية</a>
+    </div>
+    <div class="calc">
+      <h3>احسب اشتراكك</h3>
+      <div><div class="note" style="margin-bottom:8px">عدد الفروع</div>
+        <div class="stepper"><button type="button" id="minus" aria-label="أقل">−</button><output id="br">1</output><button type="button" id="plus" aria-label="أكثر">+</button></div></div>
+      <div class="toggle"><button type="button" id="mo" aria-pressed="true">شهري</button><button type="button" id="yr" aria-pressed="false">سنوي</button></div>
+      <div class="total" id="total"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><h2>أسئلة تتكرر</h2></div>
+  <div class="faq">
+    <details open><summary>هل الزبون يحتاج ينزّل تطبيق؟</summary><p>لا. يمسح الرمز وتفتح الصفحة بالمتصفح. هذا كل شي.</p></details>
+    <details><summary>شنو يصير إذا قفل الزبون الشاشة؟</summary><p>إذا وافق على الإشعارات، يوصله إشعار مع صوت. وإذا ما وافق، الصفحة ترنّ وتهتز أول ما يرجع لها.</p></details>
+    <details><summary>أحتاج أجهزة أو شاشات خاصة؟</summary><p>لا. شاشة الموظف تشتغل على أي تابلت أو هاتف أو حاسوب فيه متصفح.</p></details>
+    <details><summary>عندي أكثر من فرع، شلون أديرهم؟</summary><p>حساب واحد يجمع كل الفروع. كل فرع له رمز QR وشاشة موظف وإحصاءات خاصة فيه.</p></details>
+    <details><summary>شلون أبدأ؟</summary><p>املأ نموذج طلب الوصول بمعلومات محلك. نراجعه ونرجع لك بالتفعيل.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta">
+    <div><h2>جرّب دوري بمحلك</h2><p>المقاعد بالتجربة محدودة. اطلب الوصول وراح نتواصل معك.</p></div>
+    <a class="btn btn-dark" href="/request-access">اطلب الوصول</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="doori-horizontal-color.svg" alt="دوري">
+  <span>© 2026 دوري</span>
+</div></footer>
+
+<script>
+const phone=document.getElementById('phone'),st=document.getElementById('stateText'),hint=document.getElementById('hint');
+function cycle(){phone.classList.add('ready');st.textContent='جاهز! تعال استلم';hint.textContent='طلبك رقم 47 ينتظرك على الكاونتر';
+  setTimeout(()=>{phone.classList.remove('ready');st.textContent='قيد التحضير';hint.textContent='خلي الصفحة مفتوحة، راح نرنّ عليك'},3500)}
+setTimeout(cycle,1800);setInterval(cycle,8000);
+document.getElementById('board').addEventListener('click',e=>{const b=e.target.closest('.b');if(!b)return;const r=b.parentElement;
+  r.classList.toggle('done');const d=r.classList.contains('done');b.textContent=d?'رنّ ✓':'جاهز';r.querySelector('.t').textContent=d?'وصلت الرنّة للزبون':'بانتظار التحضير'});
+
+let br=1,yr=false;const fmt=n=>n.toLocaleString('en-US');
+function calc(){const m=24750+(br-1)*14750;document.getElementById('br').textContent=br;
+ document.getElementById('total').innerHTML=yr?fmt(m*10)+' د.ع<small>سنوياً، يعني توفّر '+fmt(m*2)+' د.ع</small>':fmt(m)+' د.ع<small>شهرياً</small>';
+ document.getElementById('mo').setAttribute('aria-pressed',!yr);document.getElementById('yr').setAttribute('aria-pressed',yr)}
+const $=i=>document.getElementById(i);$("plus").onclick=()=>{if(br<20)br++;calc()};$("minus").onclick=()=>{if(br>1)br--;calc()};$("mo").onclick=()=>{yr=false;calc()};$("yr").onclick=()=>{yr=true;calc()};calc();
+</script>
+</body>
+</html>
