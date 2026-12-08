@@ -32,7 +32,7 @@ h1,h2,h3{font-family:var(--head);line-height:1.2;font-weight:700}
 .nav ul{display:flex;gap:22px;list-style:none;padding:0;margin-inline-start:auto;font-size:16px;font-weight:600;color:var(--navy)}
 .nav ul a{text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}.nav ul a:hover{border-color:var(--aqua-500)}.nav ul a:hover{color:var(--navy)}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:16px;text-decoration:none;border-radius:14px;padding:12px 22px;transition:transform .15s,background .15s}
-.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--navy-900);transform:translateY(-1px)}
+.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--navy-900)}.btn:active{transform:scale(.98)}
 .btn-line{border:2px solid var(--aqua-200);color:var(--navy)}.btn-line:hover{border-color:var(--aqua-500)}
 .nav .btn{padding:9px 16px;font-size:15px}
 
@@ -57,7 +57,6 @@ h1,h2,h3{font-family:var(--head);line-height:1.2;font-weight:700}
 .ticket .lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .ticket .num{font-family:var(--head);font-size:64px;font-weight:800;line-height:1.1}
 .state{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--head);font-weight:700;padding:12px;border-radius:14px;background:var(--aqua-100);color:var(--aqua-800);transition:background .3s,color .3s}
-.state i{width:9px;height:9px;border-radius:50%;background:currentColor}
 .phone.ready .state{background:var(--coral);color:var(--navy)}
 .phone.ready .ticket{border-color:var(--coral);background:var(--coral-50)}
 .phone.ready{animation:buzz .5s 2}
@@ -72,7 +71,7 @@ section{padding:96px 0}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.step{border:2px solid var(--aqua-100);border-radius:20px;padding:28px;background:#fff;transition:border-color .2s,transform .2s;counter-increment:s}
+.step{border:2px solid var(--aqua-100);border-radius:20px;padding:28px;background:#fff;transition:border-color .2s;counter-increment:s}
 .step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;margin-bottom:16px}
 .step:last-child::before{background:var(--coral);color:var(--navy)}
 .step h3{font-size:21px;margin-bottom:6px}
@@ -92,9 +91,8 @@ section{padding:96px 0}
 .side li span{color:#D4D9DD;font-size:15.5px}
 
 /* features */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.feat{background:#fff;padding:28px}
-.feat svg{color:var(--aqua-700);margin-bottom:14px}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px}
+.feat{padding:22px 0;border-top:2px solid var(--aqua-200)}
 .feat h3{font-size:19px;margin-bottom:6px}
 .feat p{font-size:16px;color:var(--muted)}
 
@@ -134,7 +132,7 @@ footer img{height:26px}
   .cta{padding:32px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.step:hover{border-color:var(--aqua-500);transform:translateY(-2px)}
+.step:hover{border-color:var(--aqua-500)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--aqua-500);outline-offset:3px}
 
 .price{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
@@ -156,7 +154,7 @@ footer img{height:26px}
 .total small{display:block;font:600 14px var(--body);color:var(--muted)}
 .note{font-size:14px;color:var(--muted);font-weight:600}
 @media (max-width:860px){.price{grid-template-columns:1fr}.plan,.calc{padding:24px}}
-@media (max-width:480px){.wrap{padding:0 18px}.hero h1{font-size:34px}.hero p.lead{font-size:18px}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.phone{width:250px}.ticket .num{font-size:54px}.cta{padding:26px;text-align:center;justify-content:center}.cta .btn{width:100%;justify-content:center}.side{padding:22px}.feat{padding:22px}.board .n{width:40px}.nav img{height:30px}footer .wrap{justify-content:center;text-align:center}summary{font-size:17px;gap:12px}}
+@media (max-width:480px){.wrap{padding:0 18px}.hero h1{font-size:34px}.hero p.lead{font-size:18px}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.phone{width:250px}.ticket .num{font-size:54px}.cta{padding:26px;text-align:center;justify-content:center}.cta .btn{width:100%;justify-content:center}.side{padding:22px}.feat{padding:18px 0}.board .n{width:40px}.nav img{height:30px}footer .wrap{justify-content:center;text-align:center}summary{font-size:17px;gap:12px}}
 </style>
 </head>
 <body>
@@ -174,8 +172,7 @@ footer img{height:26px}
 
 <header class="hero"><div class="wrap">
   <div>
-    <span class="tag">تجربة مفتوحة لعدد محدود من المحلات</span>
-    <h1>الزبون يقعد براحته.<br><span>دوري</span> يناديه لما يجهز طلبه.</h1>
+        <h1>الزبون يقعد براحته.<br>دوري يناديه لما يجهز طلبه.</h1>
     <p class="lead">يمسح الزبون رمز QR، يطلع له رقم تذكرة على هاتفه، ولما يضغط الموظف «جاهز» يرنّ الهاتف. بلا تطبيق، بلا أجهزة نداء، وبلا صياح على الكاونتر.</p>
     <div class="ctas">
       <a class="btn btn-dark" href="https://doori-app-production.up.railway.app/request-access">اطلب الوصول لمحلك</a>
@@ -188,7 +185,7 @@ footer img{height:26px}
     <div class="screen">
       <div class="venue">مقهى الزاوية · فرع الكرادة</div>
       <div class="ticket"><div class="lbl">رقم طلبك</div><div class="num">47</div></div>
-      <div class="state"><i></i><span id="stateText">قيد التحضير</span></div>
+      <div class="state"><span id="stateText">قيد التحضير</span></div>
       <div class="hint" id="hint">خلي الصفحة مفتوحة، راح نرنّ عليك</div>
     </div>
   </div>
@@ -246,12 +243,12 @@ footer img{height:26px}
 <section style="background:var(--aqua-50)"><div class="wrap">
   <div class="sec-head"><h2>التفاصيل الصغيرة</h2></div>
   <div class="feats">
-    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 17v4h-3"/></svg><h3>رمز QR لكل فرع</h3><p>تطبعه وتحطّه على الكاونتر. ما يحتاج أي جهاز إضافي.</p></div>
-    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg><h3>إشعار حتى مع قفل الشاشة</h3><p>إذا سمح الزبون بالإشعارات، يوصله التنبيه حتى لو طلع من الصفحة.</p></div>
-    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h3>روابط ما تنخمّن</h3><p>كل طلب له رابط عشوائي، فما أحد يقدر يشوف طلب غيره.</p></div>
-    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>أرقام تعتمد عليها</h3><p>كل ضغطة ورنّة تنحسب، فتعرف أوقات الذروة ووين يتأخر التحضير.</p></div>
-    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>صفحة خفيفة</h3><p>أقل من 100 كيلوبايت. تفتح بسرعة حتى على إنترنت ضعيف.</p></div>
-    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M21 20c0-2-1-4-3-4.5"/></svg><h3>دخول بالموافقة</h3><p>تطلب الوصول، نراجع الطلب، ونفعّل حساب محلك وفروعه.</p></div>
+    <div class="feat"><h3>رمز QR لكل فرع</h3><p>تطبعه وتحطّه على الكاونتر. ما يحتاج أي جهاز إضافي.</p></div>
+    <div class="feat"><h3>إشعار حتى مع قفل الشاشة</h3><p>إذا سمح الزبون بالإشعارات، يوصله التنبيه حتى لو طلع من الصفحة.</p></div>
+    <div class="feat"><h3>روابط ما تنخمّن</h3><p>كل طلب له رابط عشوائي، فما أحد يقدر يشوف طلب غيره.</p></div>
+    <div class="feat"><h3>أرقام تعتمد عليها</h3><p>كل ضغطة ورنّة تنحسب، فتعرف أوقات الذروة ووين يتأخر التحضير.</p></div>
+    <div class="feat"><h3>صفحة خفيفة</h3><p>أقل من 100 كيلوبايت. تفتح بسرعة حتى على إنترنت ضعيف.</p></div>
+    <div class="feat"><h3>دخول بالموافقة</h3><p>تطلب الوصول، نراجع الطلب، ونفعّل حساب محلك وفروعه.</p></div>
   </div>
 </div></section>
 
@@ -293,7 +290,7 @@ footer img{height:26px}
 
 <section style="padding-top:0"><div class="wrap">
   <div class="cta">
-    <div><h2>جرّب دوري بمحلك</h2><p>المقاعد بالتجربة محدودة. اطلب الوصول وراح نتواصل معك.</p></div>
+    <div><h2>جرّب دوري بمحلك</h2><p>أول 14 يوم مجاناً. اطلب الوصول وراح نتواصل معك.</p></div>
     <a class="btn btn-dark" href="https://doori-app-production.up.railway.app/request-access">اطلب الوصول</a>
   </div>
 </div></section>
