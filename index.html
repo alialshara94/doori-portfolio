@@ -155,6 +155,7 @@ footer img{height:26px}
 .note{font-size:14px;color:var(--muted);font-weight:600}
 @media (max-width:860px){.price{grid-template-columns:1fr}.plan,.calc{padding:24px}}
 @media (max-width:480px){.wrap{padding:0 18px}.hero h1{font-size:34px}.hero p.lead{font-size:18px}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.phone{width:250px}.ticket .num{font-size:54px}.cta{padding:26px;text-align:center;justify-content:center}.cta .btn{width:100%;justify-content:center}.side{padding:22px}.feat{padding:18px 0}.board .n{width:40px}.nav img{height:30px}footer .wrap{justify-content:center;text-align:center}summary{font-size:17px;gap:12px}}
+.feat h3{display:flex;align-items:center;gap:10px}.feat h3 svg{flex:none;color:var(--aqua-700)}
 </style>
 </head>
 <body>
@@ -172,7 +173,8 @@ footer img{height:26px}
 
 <header class="hero"><div class="wrap">
   <div>
-        <h1>الزبون يقعد براحته.<br>دوري يناديه لما يجهز طلبه.</h1>
+        <span class="tag">جرّبه 14 يوم مجاناً</span>
+    <h1>الزبون يقعد براحته.<br><span>دوري</span> يناديه لما يجهز طلبه.</h1>
     <p class="lead">يمسح الزبون رمز QR، يطلع له رقم تذكرة على هاتفه، ولما يضغط الموظف «جاهز» يرنّ الهاتف. بلا تطبيق، بلا أجهزة نداء، وبلا صياح على الكاونتر.</p>
     <div class="ctas">
       <a class="btn btn-dark" href="https://doori-app-production.up.railway.app/request-access">اطلب الوصول لمحلك</a>
@@ -243,12 +245,12 @@ footer img{height:26px}
 <section style="background:var(--aqua-50)"><div class="wrap">
   <div class="sec-head"><h2>التفاصيل الصغيرة</h2></div>
   <div class="feats">
-    <div class="feat"><h3>رمز QR لكل فرع</h3><p>تطبعه وتحطّه على الكاونتر. ما يحتاج أي جهاز إضافي.</p></div>
-    <div class="feat"><h3>إشعار حتى مع قفل الشاشة</h3><p>إذا سمح الزبون بالإشعارات، يوصله التنبيه حتى لو طلع من الصفحة.</p></div>
-    <div class="feat"><h3>روابط ما تنخمّن</h3><p>كل طلب له رابط عشوائي، فما أحد يقدر يشوف طلب غيره.</p></div>
-    <div class="feat"><h3>أرقام تعتمد عليها</h3><p>كل ضغطة ورنّة تنحسب، فتعرف أوقات الذروة ووين يتأخر التحضير.</p></div>
-    <div class="feat"><h3>صفحة خفيفة</h3><p>أقل من 100 كيلوبايت. تفتح بسرعة حتى على إنترنت ضعيف.</p></div>
-    <div class="feat"><h3>دخول بالموافقة</h3><p>تطلب الوصول، نراجع الطلب، ونفعّل حساب محلك وفروعه.</p></div>
+    <div class="feat"><h3><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 17v4h-3"/></svg>رمز QR لكل فرع</h3><p>تطبعه وتحطّه على الكاونتر. ما يحتاج أي جهاز إضافي.</p></div>
+    <div class="feat"><h3><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>إشعار حتى مع قفل الشاشة</h3><p>إذا سمح الزبون بالإشعارات، يوصله التنبيه حتى لو طلع من الصفحة.</p></div>
+    <div class="feat"><h3><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>روابط ما تنخمّن</h3><p>كل طلب له رابط عشوائي، فما أحد يقدر يشوف طلب غيره.</p></div>
+    <div class="feat"><h3><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>أرقام تعتمد عليها</h3><p>كل ضغطة ورنّة تنحسب، فتعرف أوقات الذروة ووين يتأخر التحضير.</p></div>
+    <div class="feat"><h3><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>صفحة خفيفة</h3><p>أقل من 100 كيلوبايت. تفتح بسرعة حتى على إنترنت ضعيف.</p></div>
+    <div class="feat"><h3><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M21 20c0-2-1-4-3-4.5"/></svg>دخول بالموافقة</h3><p>تطلب الوصول، نراجع الطلب، ونفعّل حساب محلك وفروعه.</p></div>
   </div>
 </div></section>
 
